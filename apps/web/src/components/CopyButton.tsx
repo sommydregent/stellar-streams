@@ -33,16 +33,14 @@ function copyWithExecCommand(text: string): boolean {
   textarea.select();
   textarea.setSelectionRange?.(0, text.length);
 
-  let copied = false;
   try {
-    copied = typeof document.execCommand === 'function' && document.execCommand('copy');
+    return typeof document.execCommand === 'function' && document.execCommand('copy');
   } catch {
-    copied = false;
+    return false;
   } finally {
     document.body.removeChild(textarea);
     if (previouslyFocused?.isConnected) previouslyFocused.focus();
   }
-  return copied;
 }
 
 async function writeToClipboard(text: string): Promise<boolean> {
